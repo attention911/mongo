@@ -1,0 +1,144 @@
+MongoDB – DBMOVIES (Questions  Réponses )
+
+1) Lancer MongoDB Shell  
+mongosh
+
+2) Afficher les bases de données existantes  
+show databases
+
+3) Créer / utiliser la base de données DBMOVIES  
+use DBMOVIES
+
+4) Créer la collection « movies »  
+db.createCollection("movies")
+
+5) Afficher les collections de la base  
+show collections
+
+6) Importer le fichier movies.json  
+mongoimport --db DBMOVIES --collection movies --jsonArray --type json --file movies.json
+
+7) Vérifier le nombre de documents insérés  
+db.movies.countDocuments()
+
+8) Afficher tous les documents de la collection movies  
+db.movies.find()
+
+9) Trouver tous les films sortis en 1893  
+db.movies.find({ year: 1893 })
+
+10) Trouver les films dont la durée est supérieure à 120 minutes  
+db.movies.find({ runtime: { $gt: 120 } })
+
+11) Trouver les films dont le genre est « Short »  
+db.movies.find({ genres: "Short" })
+
+12) Trouver les films réalisés par « William K.L. Dickson »  
+db.movies.find({ directors: "William K.L. Dickson" })
+
+13) Trouver les films sortis aux États-Unis  
+db.movies.find({ countries: { $in: ["USA", "United States"] } })
+
+14) Trouver les films classés « UNRATED »  
+db.movies.find({ rated: "UNRATED" })
+
+15) Trouver les films dont la durée est entre 60 et 90 minutes  
+(afficher seulement titre, langues, sortie, runtime, réalisateurs, scénaristes, pays)  
+db.movies.find(
+  { runtime: { $gte: 60, $lte: 90 } },
+  { _id: 0, title: 1, languages: 1, released: 1, runtime: 1, directors: 1, writers: 1, countries: 1 }
+)
+ 
+-------------------------------------------------------------------------
+
+QCM NoSQL et Big Data 
+
+1) Qu'est-ce que NoSQL ?
+C. Une base de données non structurée
+
+2) Quelle est la principale caractéristique de MongoDB ?
+D. Modèle de données document
+
+3) Quel langage est couramment utilisé pour interagir avec MongoDB ?
+B. JavaScript
+
+4) Qu'est-ce que HBase ?
+D. Un système de gestion de base de données orientées colonnes
+
+5) Quelle est la structure de stockage des données dans HBase ?
+B. Orientée colonnes
+
+6) Quel est le langage de requête utilisé pour interagir avec HBase ?
+A. SQL
+
+7) Qu'est-ce que Spark ?
+B. Un moteur de traitement distribué
+
+8) Dans Spark, quelle abstraction est utilisée pour représenter les ensembles de données distribuées ?
+A. RDD (Resilient Distributed Dataset)
+
+9) Quel langage de programmation est principalement utilisé avec Spark ?
+B. Python
+
+10) Quelle est la principale différence entre une base de données relationnelle et une base de données NoSQL ?
+A. La structure des données
+
+11) Quel est le principal avantage de MongoDB par rapport aux bases de données relationnelles ?
+A. La flexibilité du schéma
+
+12) Quel est le principal avantage de HBase par rapport aux bases de données relationnelles ?
+B. La capacité de stocker de grands volumes de données
+
+13) Quelle est la structure de données principale utilisée par HBase pour stocker les données ?
+D. Colonnes
+
+14) Quelle est la principale fonctionnalité de Spark Streaming ?
+A. L'analyse en temps réel des flux de données
+
+15) Qu'est-ce que l'optimisation de requêtes dans Spark ?
+C. L'optimisation des opérations de transformation et d'action sur les ensembles de données
+
+16) Quel est le principal avantage de l'utilisation de NoSQL dans un environnement Big Data ?
+A. La flexibilité du schéma
+
+17) Qu'est-ce que la réplication dans MongoDB ?
+A. La copie des données sur plusieurs serveurs
+
+18) Quelle est la méthode recommandée pour effectuer des opérations de lecture/écriture dans HBase ?
+C. L'utilisation de l'API Java HBase
+
+19) Qu'est-ce que Spark MLlib ?
+B. Une bibliothèque de machine learning intégrée à Spark
+
+20) Qu'est-ce que le partitionnement des données dans MongoDB ?
+A. La division des données en fragments pour une meilleure performance
+
+21) Quel est le langage de requête utilisé dans SparkSQL ?
+A. SQL
+
+22) Qu'est-ce que la cohérence des données dans HBase ?
+C. La garantie que les données sont cohérentes à un instant précis
+
+23) Qu'est-ce que la transformation de données dans Spark ?
+B. L'extraction, la transformation et le chargement de données
+
+24) Quel est le principal inconvénient des bases de données NoSQL ?
+D. Le manque de support pour les transactions ACID
+
+25) Qu'est-ce que le sharding dans MongoDB ?
+A. La division des données en fragments pour une meilleure performance
+
+26) Quelle est la différence entre les données stockées en colonnes et les données stockées en documents ?
+A. La structure de stockage des données
+
+27) Quel est le principal avantage de l'utilisation de HBase dans un environnement Big Data ?
+D. La capacité de stocker de grands volumes de données
+
+28) Qu'est-ce que la distribution des données dans Spark ?
+B. La division des données en fragments
+
+29) Qu'est-ce que la tolérance aux pannes dans HBase ?
+A. La garantie que les données sont toujours disponibles
+
+30) Quelle est la fonction principale de Spark Streaming ?
+A. L'analyse en temps réel des flux de données
